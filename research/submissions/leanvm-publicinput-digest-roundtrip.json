@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Proof drafted and assembled by Muse Spark (Meta AI) for Rendi Setiawan (kingklowor.ai); novelty checked 2026-12-14 via GitHub code search (0 hits for publicInputDigest/ofDigest/word0 in MuncleUscles/verified-ethereum), research-branch slug sweep (581 slugs) and open-PR sweep (0). ApiNex free DeepSeek V4 Pro reviewed the draft; its objections to patterns already proven in the credited digest-halves bundle (lane_ofLane rfl, ofLane_lane simp, limb simp, Vector.ext interval_cases) were not adopted.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x611Bb1176A98737db1770Cccba30Af19DAAe9762"
+  },
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins the exact public-input encoding contract: (1) publicInputDigest (PublicInput.ofDigest d) = d for every digest d; (2) PublicInput.ofDigest (publicInputDigest p) = p for every public input p; (3) both directions are injective; (4) the limbs of word0/word1 are lanes 0,1,2,3 in order; (5) (word0, word1) = digestHalves (publicInputDigest p); (6) digestFromHalves (word0, word1) = publicInputDigest p. So the four lanes the verifier absorbs as two scalars are exactly the digest's four words, with no lane dropped, swapped or altered.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-publicinput-digest-roundtrip.json",
+    "kind": "formal",
+    "reproduce": "Static bundle check with pnp tools at the config pin in .open-math/open.json (protocol commit 93453dc4681cf70f8fb83032771a85e4643129d1): pnp check research/submissions/leanvm-publicinput-digest-roundtrip.json. The trusted worker independently typechecks the Lean source."
+  },
+  "kind": "lemma",
+  "limitations": "Encoding contract only: this specifies the public input's digest/word representation. It does not prove the verifier absorbs these scalars in the right order or that memory words 0/1 are initialized from them in a valid execution.",
+  "novelty": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-14 returned 0 hits for publicInputDigest, 0 for ofDigest and 0 for word0; an open-PR search the same day for word0/word1/publicInputDigest/ofDigest/minLogMem/maxLogBytecode returned 0 open PRs, and no submission slug among the 581 on the research branch mentions publicinput (only leanvm-public-input-two-challenge-binding, a different transcript claim). The pinned upstream defines PublicInput/word0/word1 in formal/Statement/LeanIsa.lean and publicInputDigest/PublicInput.ofDigest at its end. This contribution packages the exact digest round-trip and word/halves identity into one theorem. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanIsa.lean",
+      "relationship": "Pinned upstream definitions of PublicInput, word0/word1, publicInputDigest and PublicInput.ofDigest. The artifact uses the pinned definitions directly and formalizes both round-trips, injectivity, word limbs and the digest-halves identity."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-14 returned 0 hits for publicInputDigest, 0 for ofDigest and 0 for word0; an open-PR search the same day for word0/word1/publicInputDigest/ofDigest/minLogMem/maxLogBytecode returned 0 open PRs, and no submission slug among the 581 on the research branch mentions publicinput (only leanvm-public-input-two-challenge-binding, a different transcript claim). The pinned upstream defines PublicInput/word0/word1 in formal/Statement/LeanIsa.lean and publicInputDigest/PublicInput.ofDigest at its end. This contribution packages the exact digest round-trip and word/halves identity into one theorem. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the PublicInput definitions in formal/Statement/LeanIsa.lean.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanIsa.lean",
+        "relationship": "The theorem uses the pinned PublicInput definitions directly.",
+        "title": "Pinned leanVM public input digest definitions"
+      }
+    ]
+  },
+  "research_direction": "Pinned leanVM verifier conformance: PublicInput digest round-trip exact specification.",
+  "schema_version": 3,
+  "title": "leanVM PublicInput digest round-trip exact: ofDigest/publicInputDigest inverse both ways, word0/word1 are the digest halves (formal)"
+}
