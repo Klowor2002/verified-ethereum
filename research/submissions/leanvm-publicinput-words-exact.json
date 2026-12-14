@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Proof drafted and assembled by Muse Spark (Meta AI) for Rendi Setiawan (kingklowor.ai); novelty checked 2026-12-14 via GitHub code search (0 hits for word0 in MuncleUscles/verified-ethereum), submission slug sweep and open-PR search (0 for word0/word1/HoldsPublicInput).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x611Bb1176A98737db1770Cccba30Af19DAAe9762"
+  },
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins five clauses about the public input's two memory words: (1) word0's limbs are lanes 0 and 1 in order; (2) word1's limbs are lanes 2 and 3 in order; (3) the pair (word0, word1) determines the public input, so no lane is dropped or aliased in the packing; (4) a digest's public input packs its four words as E.ofLimbs (K.ofLane d[0]) (K.ofLane d[1]) and E.ofLimbs (K.ofLane d[2]) (K.ofLane d[3]); (5) an execution holding the public input reads exactly word0 at address g^0 and word1 at g^1. Together these are the exact contract linking the four public-input lanes to the two memory words every valid execution starts from.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-publicinput-words-exact.json",
+    "kind": "formal",
+    "reproduce": "Static bundle check with pnp tools at the config pin in .open-math/open.json (protocol commit 93453dc4681cf70f8fb83032771a85e4643129d1): pnp check research/submissions/leanvm-publicinput-words-exact.json. The trusted worker independently typechecks the Lean source."
+  },
+  "kind": "lemma",
+  "limitations": "Public-input word packing only: this specifies word0/word1 limbs, pair injectivity, digest-word pairing and the holding-execution reads. It does not prove that any particular execution holds its public input, nor that the lanes themselves are the intended digest.",
+  "novelty": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-14 returned 0 hits for word0 (and 0 for publicInputDigest); open-PR search the same day returned 0 PRs mentioning word0, word1 or HoldsPublicInput, and no existing submission slug mentions the public-input words. The pinned upstream defines PublicInput.word0/word1 in formal/Statement/LeanIsa.lean lines 80-84, HoldsPublicInput at lines 328-333 and PublicInput.ofDigest at lines 421-423. This contribution packages the exact limb packing, pair injectivity, digest-word pairing and holding-execution reads into one theorem. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanIsa.lean#L80-L84",
+      "relationship": "Pinned upstream definitions of PublicInput.word0/word1 (with HoldsPublicInput at L328-L333 and PublicInput.ofDigest at L421-L423). The artifact uses the pinned definitions directly and formalizes exact limbs, pair injectivity, digest pairing and holding reads."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-14 returned 0 hits for word0 (and 0 for publicInputDigest); open-PR search the same day returned 0 PRs mentioning word0, word1 or HoldsPublicInput, and no existing submission slug mentions the public-input words. The pinned upstream defines PublicInput.word0/word1 in formal/Statement/LeanIsa.lean lines 80-84, HoldsPublicInput at lines 328-333 and PublicInput.ofDigest at lines 421-423. This contribution packages the exact limb packing, pair injectivity, digest-word pairing and holding-execution reads into one theorem. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the PublicInput.word0/word1 definitions in formal/Statement/LeanIsa.lean L80-L84.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanIsa.lean#L80-L84",
+        "relationship": "The theorem uses the pinned word0/word1 definitions directly.",
+        "title": "Pinned leanVM public-input word definitions"
+      }
+    ]
+  },
+  "research_direction": "Pinned leanVM public-input conformance: word0/word1 exact lane packing.",
+  "schema_version": 3,
+  "title": "leanVM public-input words exact: word0/word1 limbs are lanes 0-1/2-3, pair determines the input, digest pairing and holding reads (formal)"
+}
