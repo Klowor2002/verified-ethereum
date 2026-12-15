@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Proof drafted by Muse Spark (Meta AI) for Rendi Setiawan (kingklowor.ai); novelty checked 2026-12-15 via GitHub code search (0 hits polyEval_map/polyEval_scaling/foldPairs_map/foldPairs_zipWith) and open-PR search (none for polyEval scaling / multilinearEval scaling / polyEval zipWith).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x611Bb1176A98737db1770Cccba30Af19DAAe9762"
+  },
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins five linearity clauses for the pinned verifier functions over E = GF(2^128): (1) polyEval of a coefficient list scaled entrywise by k is k times polyEval; (2) polyEval of the entrywise sum of two equal-length coefficient lists is the sum of the evaluations; (3) foldPairs commutes with entrywise scaling of the table; (4) foldPairs of the entrywise sum of two equal-length tables is the entrywise sum of the folds; (5) multilinearEval of a scaled table is k times multilinearEval at every point. Together: the verifier's polynomial evaluation and multilinear fold are linear maps in the claimed coefficients/table, so scaled or summed claims evaluate and fold entrywise.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-polyeval-foldpairs-linearity.json",
+    "kind": "formal",
+    "reproduce": "Static bundle check with pnp tools at the config pin in .open-math/open.json: pnp check research/submissions/leanvm-polyeval-foldpairs-linearity.json. The trusted worker independently typechecks the Lean source."
+  },
+  "kind": "lemma",
+  "limitations": "Linearity only, for equal-length lists in the additivity clauses (zipWith truncation otherwise). It does not prove soundness of any protocol using polyEval/foldPairs, nor binding of a claimed table.",
+  "novelty": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-15 returned 0 hits for polyEval_map, polyEval_scaling, foldPairs_map and foldPairs_zipWith; open-PR search the same day returned no PRs for 'polyEval scaling', 'multilinearEval scaling' or 'polyEval zipWith'. Existing foldpairs-size/exact-spec and polyeval probe-binding submissions cover length/entrywise/selectors and probe-count binding, not linearity. Dated search evidence, not a claim all literature is exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean",
+      "relationship": "Pinned upstream definitions of polyEval, foldPairs and multilinearEval used directly."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-15 returned 0 hits for polyEval_map, polyEval_scaling, foldPairs_map and foldPairs_zipWith; open-PR search the same day returned no PRs for 'polyEval scaling', 'multilinearEval scaling' or 'polyEval zipWith'. Existing foldpairs-size/exact-spec and polyeval probe-binding submissions cover length/entrywise/selectors and probe-count binding, not linearity. Dated search evidence, not a claim all literature is exhausted.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies polyEval/foldPairs/multilinearEval definitions.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean",
+        "relationship": "Theorem uses the pinned definitions directly.",
+        "title": "Pinned leanVM multilinear verifier definitions"
+      }
+    ]
+  },
+  "research_direction": "Pinned leanVM verifier linearity: polyEval/foldPairs/multilinearEval scaling and additivity.",
+  "schema_version": 3,
+  "title": "leanVM polyEval/foldPairs linearity: scaling and entrywise addition commute with evaluation, fold and multilinearEval (formal)"
+}
