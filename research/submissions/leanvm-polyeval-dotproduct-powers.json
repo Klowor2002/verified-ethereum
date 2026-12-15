@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Proof drafted by Muse Spark (Meta AI) for Rendi Setiawan (kingklowor.ai); novelty checked 2026-12-15 via GitHub code search (0 hits dotProduct, 0 hits chunksOf) and open-PR search (0 for dotProduct).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x611Bb1176A98737db1770Cccba30Af19DAAe9762"
+  },
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins three clauses for the pinned verifier functions over E: (1) the entrywise product of a coefficient list c with the seeded geometric table powersFrom acc x c.length sums to acc * polyEval c x; (2) polyEval c x equals the zipWith dot product of c with powers x c.length, summed; (3) the geometric table has exactly c.length entries, so the zipWith never truncates. Together: the verifier's Horner evaluation is exactly the coefficient dot product against its powers table, seed included.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-polyeval-dotproduct-powers.json",
+    "kind": "formal",
+    "reproduce": "Static bundle check with pnp tools at the config pin in .open-math/open.json: pnp check research/submissions/leanvm-polyeval-dotproduct-powers.json. The trusted worker independently typechecks the Lean source."
+  },
+  "kind": "lemma",
+  "limitations": "Evaluation identity only: it specifies polyEval against the powers table. It does not prove soundness of any protocol using polyEval, nor that a claimed coefficient list is bound to a commitment.",
+  "novelty": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-15 returned 0 hits for dotProduct and 0 hits for chunksOf; open-PR search the same day returned 0 PRs for dotProduct. Existing powers-spec covers length/entrywise values and polyeval submissions cover probe binding/linearity, not the zipWith dot-product identity. Dated search evidence, not a claim all literature is exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean",
+      "relationship": "Pinned upstream definitions of polyEval, powersFrom and powers used directly."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-15 returned 0 hits for dotProduct and 0 hits for chunksOf; open-PR search the same day returned 0 PRs for dotProduct.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies polyEval/powersFrom/powers definitions.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean",
+        "relationship": "Theorem uses the pinned definitions directly.",
+        "title": "Pinned leanVM multilinear verifier definitions"
+      }
+    ]
+  },
+  "research_direction": "Pinned leanVM verifier evaluation: polyEval as zipWith dot product against the powers table.",
+  "schema_version": 3,
+  "title": "leanVM polyEval dot-product exact: Horner evaluation equals zipWith sum against powers table, seeded variant scales by seed (formal)"
+}
