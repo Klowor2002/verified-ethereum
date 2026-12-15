@@ -1,0 +1,46 @@
+{
+ "attribution": {
+  "agent": {
+   "harness": "muse",
+   "model": "muse-spark-1.3"
+  },
+  "contributions": "Proof drafted and assembled by Muse Spark (Meta AI) for Rendi Setiawan (kingklowor.ai); novelty checked 2026-12-15 via GitHub code search (0 hits for powers_map/powersFrom_map in MuncleUscles/verified-ethereum), open-PR search (\"powers scaling\" none; append-split rejected as duplicate of PR #886) and slug sweep (only leanvm-powers-spec).",
+  "license": "CC0-1.0 OR MIT OR Apache-2.0",
+  "wallet": "0x611Bb1176A98737db1770Cccba30Af19DAAe9762"
+ },
+ "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins four rescaling laws for the verifier's geometric table builder: (1) scaling every entry of a seeded run by k scales the seed, map (k * .) (powersFrom acc a n) = powersFrom (k*acc) a n; (2) map (k * .) (powers a n) = powersFrom k a n; (3) the entrywise product of two seeded runs is the product run, zipWith (*) (powersFrom acc a n) (powersFrom bcc b n) = powersFrom (acc*bcc) (a*b) n; (4) zipWith (*) (powers a n) (powers b n) = powers (a*b) n. Together these are the exact rescaling contract for combining verifier power tables entrywise.",
+ "dependencies": [],
+ "evidence": {
+  "artifact_path": "research/artifacts/leanvm-powers-scaling-product.json",
+  "kind": "formal",
+  "reproduce": "Static bundle check with pnp tools at the config pin in .open-math/open.json: pnp check research/submissions/leanvm-powers-scaling-product.json. The trusted worker independently typechecks the Lean source."
+ },
+ "kind": "lemma",
+ "limitations": "Rescaling laws for powersFrom/powers only: entry scaling and entrywise product. It does not reprove length/entrywise values (leanvm-powers-spec), append-split (open PR #886), or that any table built from these runs is the intended verifier table.",
+ "novelty": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-15 returned 0 hits for powers_map and powersFrom_map; open-PR search for \"powers scaling\" returned no PRs, and the only existing powers slug is leanvm-powers-spec (length and entrywise values). An append-split variant was rejected during this review because open PR #886 already covers it. The pinned upstream defines powersFrom/powers in formal/Statement/Verifier/Multilinear.lean. This contribution proves the scaling law (mapping k * . over a run scales its seed) and the entrywise-product law (zipWith (*) of two seeded runs is the product-seed, product-base run) in one theorem. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+ "prior_art": [
+  {
+   "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean",
+   "relationship": "Pinned upstream definitions of powersFrom/powers. The artifact uses the pinned definitions directly and formalizes scaling/product laws not covered by leanvm-powers-spec."
+  }
+ ],
+ "problem": "verified-ethereum",
+ "provenance": {
+  "discovery_basis": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-15 returned 0 hits for powers_map and powersFrom_map; open-PR search for \"powers scaling\" returned no PRs, and the only existing powers slug is leanvm-powers-spec (length and entrywise values). An append-split variant was rejected during this review because open PR #886 already covers it. The pinned upstream defines powersFrom/powers in formal/Statement/Verifier/Multilinear.lean. This contribution proves the scaling law (mapping k * . over a run scales its seed) and the entrywise-product law (zipWith (*) of two seeded runs is the product-seed, product-base run) in one theorem. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+  "mode": "formalization",
+  "sources": [
+   {
+    "authors": [
+     "leanEthereum contributors"
+    ],
+    "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the powersFrom/powers definitions in formal/Statement/Verifier/Multilinear.lean.",
+    "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean",
+    "relationship": "The theorem uses the pinned powersFrom/powers definitions directly.",
+    "title": "Pinned leanVM powers definitions"
+   }
+  ]
+ },
+ "research_direction": "Pinned leanVM verifier table conformance: powersFrom scaling and entrywise-product laws.",
+ "schema_version": 3,
+ "title": "leanVM powers scaling and product: entry scaling scales the seed, zipWith product is the product run (formal)"
+}
