@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Proof drafted and assembled by Muse Spark (Meta AI) for Rendi Setiawan (kingklowor.ai); novelty checked 2026-12-15 via GitHub code search (0 hits for busCode in MuncleUscles/verified-ethereum), open-PR search (0 for busCode) and submission slug sweep.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x611Bb1176A98737db1770Cccba30Af19DAAe9762"
+  },
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins the exact lane census of the six opcode bus codes: (1) xor/mulNative/setConstant/deref/jump/keccak have bus-code lanes 1, 2, 4, 8, 16, 32 respectively; (2) every opcode's bus-code lane is one of those six powers of two; (3) equal bus-code lanes force equal opcodes, so the 64-bit lane of a bus entry's first word identifies the opcode; (4) no bus code is zero, so it never aliases the zero padding of unused slots.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-opcode-buscode-lane-census.json",
+    "kind": "formal",
+    "reproduce": "Static bundle check with pnp tools at the config pin in .open-math/open.json: pnp check research/submissions/leanvm-opcode-buscode-lane-census.json. The trusted worker independently typechecks the Lean source."
+  },
+  "kind": "lemma",
+  "limitations": "Opcode bus-code lanes only: this specifies the six lane values, their image, lane injectivity and non-vanishing. It does not prove anything about instruction operands, bus balance, or execution semantics.",
+  "novelty": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-15 returned 0 hits for busCode; open-PR search the same day returned 0 PRs mentioning busCode, and no existing submission slug mentions the opcode bus-code lanes. The pinned upstream defines Opcode and Opcode.busCode in formal/Statement/LeanIsa.lean lines 23-49. A merged instruction-slots bundle proves bus codes are pairwise distinct as K values; this contribution is the distinct wire-level census: exact lane table {1,2,4,8,16,32}, image, lane injectivity, attainment and non-vanishing against zero padding. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanIsa.lean#L23-L49",
+      "relationship": "Pinned upstream definitions of Opcode and Opcode.busCode (g^0..g^5 in constructor order). The artifact uses the pinned definitions directly and formalizes the exact lane census."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-15 returned 0 hits for busCode; open-PR search the same day returned 0 PRs mentioning busCode, and no existing submission slug mentions the opcode bus-code lanes. The pinned upstream defines Opcode and Opcode.busCode in formal/Statement/LeanIsa.lean lines 23-49. A merged instruction-slots bundle proves bus codes are pairwise distinct as K values; this contribution is the distinct wire-level census: exact lane table {1,2,4,8,16,32}, image, lane injectivity, attainment and non-vanishing against zero padding. The search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the PublicInput.word0/word1 definitions in formal/Statement/LeanIsa.lean L80-L84.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanIsa.lean#L80-L84",
+        "relationship": "The theorem uses the pinned word0/word1 definitions directly.",
+        "title": "Pinned leanVM public-input word definitions"
+      }
+    ]
+  },
+  "research_direction": "leanVM opcode bus-code wire encoding census",
+  "schema_version": 3,
+  "title": "leanVM opcode bus codes: exact lane census {1,2,4,8,16,32}"
+}
